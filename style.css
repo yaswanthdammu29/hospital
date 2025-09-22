@@ -1,0 +1,77 @@
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 15px 30px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+header .logo { color: #1d4ed8; font-size: 28px; font-weight: bold; }
+nav a { margin: 0 12px; text-decoration: none; color: #333; font-weight: 500; transition: 0.3s; }
+nav a:hover, nav .active { color: #10b981; }
+
+/* Hero */
+.hero {
+  height: 90vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.overlay { position: absolute; inset: 0; background: rgba(29,78,216,0.6); }
+.hero-text { position: relative; text-align: center; color: white; }
+.hero-text h2 { font-size: 48px; margin-bottom: 10px; }
+.hero-text p { font-size: 20px; margin-bottom: 20px; }
+.btn { padding: 12px 25px; border-radius: 6px; text-decoration: none; background: #10b981; color: white; margin: 0 10px; transition: 0.3s; }
+.btn:hover { background: #059669; }
+.btn-outline { background: transparent; border: 2px solid white; }
+.btn-outline:hover { background: white; color: #1d4ed8; }
+
+/* Services */
+.services h2 { text-align: center; margin: 40px 0 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px; }
+.card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s; }
+.card:hover { transform: scale(1.05); }
+.card img { width: 100%; height: 180px; object-fit: cover; }
+.card h3 { margin: 15px 0; color: #1d4ed8; }
+
+/* Doctors */
+.doctor-card { background: white; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s; }
+.doctor-card:hover { transform: translateY(-8px); }
+.doctor-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; }
+.doctor-card h3 { margin: 12px 0 5px; color: #1d4ed8; }
+.doctor-card .socials a { margin: 0 5px; font-size: 18px; text-decoration: none; }
+
+/* Contact */
+.contact-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); text-align: center; }
+form input, form textarea, form button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc; }
+form button { background: #1d4ed8; color: white; border: none; cursor: pointer; }
+form button:hover { background: #0f3da1; }
+
+/*specialities.css*/
+.specialities{padding:20px;text-align:center;}
+.specialities h2{margin-bottom:20px;color:#0077b6;}
+.speciality-cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.speciality-cards .card{border:1px solid #ccc;padding:15px;border-radius:8px;width:220px;transition:transform 0.3s;background:#f9f9f9;}
+.speciality-cards .card:hover{transform:scale(1.05);box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+.speciality-cards .card h3{color:#f77f00;margin-bottom:10px;}
+
+/* Animations */
+.animate-fade { 
+  animation: fadeIn 1.2s ease-in; 
+  will-change: opacity;
+}
+.animate-up { 
+  animation: slideUp 1.2s ease-in; 
+  will-change: opacity, transform;
+}
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes slideUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+/* Footer */
+footer { text-align: center; padding: 20px; background: #f1f5f9; margin-top: 40px; }

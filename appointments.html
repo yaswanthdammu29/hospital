@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karna Hospital - Appointments</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f3;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #0077b6;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .appointments {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .appointments h2, .appointments h3 {
+      text-align: center;
+      color: #0077b6;
+    }
+    #appointmentForm {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 15px;
+    }
+    #appointmentForm label {
+      font-weight: bold;
+      text-align: left;
+    }
+    #appointmentForm input, 
+    #appointmentForm select, 
+    #appointmentForm button {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    #appointmentForm button {
+      background: #0077b6;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #appointmentForm button:hover {
+      background: #005f86;
+    }
+    #appointmentList {
+      margin-top: 20px;
+    }
+    .appointment-card {
+      background: white;
+      padding: 12px;
+      margin: 8px 0;
+      border-left: 4px solid #0077b6;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Karna Hospital</h1>
+  </header>
+
+  <section class="appointments">
+    <h2>Book Appointment</h2>
+    <form id="appointmentForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+      <label for="date">Date</label>
+      <input type="date" id="date" name="date" required>
+
+      <label for="department">Department</label>
+      <select id="department" name="department" required>
+        <option value="">Select Department</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Neurology">Neurology</option>
+        <option value="Orthopedics">Orthopedics</option>
+        <option value="Pediatrics">Pediatrics</option>
+      </select>
+
+      <label for="branch">Branch</label>
+      <select id="branch" name="branch" required>
+        <option value="">Select Branch</option>
+        <option value="Delhi">Delhi – Super Speciality Center</option>
+        <option value="Mumbai">Mumbai – Cardiac Care Unit</option>
+        <option value="Bangalore">Bangalore – Neuro & Ortho Center</option>
+        <option value="Hyderabad">Hyderabad – Women & Child Care</option>
+      </select>
+
+      <button type="submit">Book Now</button>
+    </form>
+
+    <h3>Upcoming Appointments</h3>
+    <div id="appointmentList"></div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const appointmentForm = document.getElementById("appointmentForm");
+      const appointmentList = document.getElementById("appointmentList");
+
+      function displayAppointments() {
+        const appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+        appointmentList.innerHTML = appointments.map(a => `
+          <div class="appointment-card">
+            <p><strong>${a.name}</strong> (${a.email})</p>
+            <p>Department: ${a.department}</p>
+            <p>Branch: ${a.branch}</p>
+            <p>Date: ${a.date}</p>
+          </div>
+        `).join('');
+      }
+
+      if (appointmentForm) {
+        appointmentForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const newAppointment = {
+            name: appointmentForm.name.value,
+            email: appointmentForm.email.value,
+            date: appointmentForm.date.value,
+            department: appointmentForm.department.value,
+            branch: appointmentForm.branch.value
+          };
+
+          const appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+          appointments.push(newAppointment);
+          localStorage.setItem("appointments", JSON.stringify(appointments));
+
+          alert("✅ Appointment booked successfully!");
+          appointmentForm.reset();
+          displayAppointments();
+        });
+      }
+
+      displayAppointments();
+    });
+  </script>
+</body>
+</html>

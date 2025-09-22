@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tests & Diagnostics</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f8fb;
+      color: #333;
+    }
+    header {
+      background: #0077b6;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .content {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .content h2 {
+      text-align: center;
+      color: #0077b6;
+      margin-bottom: 20px;
+    }
+    .test-list {
+      list-style: none;
+      padding: 0;
+    }
+    .test-list li {
+      background: #eef7fb;
+      margin: 10px 0;
+      padding: 15px;
+      border-left: 5px solid #0077b6;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+    }
+    .price {
+      font-weight: bold;
+      color: #0077b6;
+    }
+    .book-btn {
+      background: #0077b6;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .book-btn:hover {
+      background: #005f86;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Karna Hospital</h1>
+  </header>
+
+  <section class="content">
+    <h2>Tests & Diagnostics</h2>
+    <ul class="test-list">
+      <li>
+        Blood Test <span class="price">₹500</span>
+        <button class="book-btn">Book</button>
+      </li>
+      <li>
+        X-Ray <span class="price">₹1200</span>
+        <button class="book-btn">Book</button>
+      </li>
+      <li>
+        MRI Scan <span class="price">₹4500</span>
+        <button class="book-btn">Book</button>
+      </li>
+      <li>
+        CT Scan <span class="price">₹6000</span>
+        <button class="book-btn">Book</button>
+      </li>
+    </ul>
+  </section>
+</body>
+</html>

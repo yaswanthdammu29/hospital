@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Specialities</title>
+</head>
+<body>
+<section class="specialities">
+        <h2>Our Medical Specialities</h2>
+        <div class="speciality-cards" id="specialityContainer">
+            <!-- Cards will be loaded dynamically -->
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Karna Hospital. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const specialities = [
+            {name:"Cardiology", description:"Heart and blood vessel treatments."},
+            {name:"Neurology", description:"Brain, nerve, and spinal treatments."},
+            {name:"Orthopedics", description:"Bone, joint, and muscle care."},
+            {name:"Pediatrics", description:"Healthcare for infants, children & adolescents."},
+            {name:"General Surgery", description:"Surgical procedures for various conditions."},
+            {name:"Dermatology", description:"Skin, hair, and nail treatments."},
+            {name:"ENT", description:"Ear, Nose, and Throat care."},
+            {name:"Gastroenterology", description:"Digestive system treatments."}
+        ];
+
+        const container = document.getElementById('specialityContainer');
+        container.innerHTML = specialities.map(spec => `
+            <div class="card">
+                <h3>${spec.name}</h3>
+                <p>${spec.description}</p>
+            </div>
+        `).join('');
+    </script>
+</body>
+</html>
